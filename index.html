@@ -1,390 +1,175 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#fdfdfb" />
-  <meta name="description" content="Explore Alpine, a thoughtfully designed fashion e-commerce experience by Aryan Semval." />
-  <title>Alpine | Aryan Semval</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fdfdfb">
+  <title>Alpine — Fashion e-commerce concept by Aryan Semval</title>
+  <meta name="description" content="Alpine is a fashion e-commerce UI/UX concept by Aryan Semval, presented as an interactive Figma prototype.">
+  <meta property="og:title" content="Alpine — Fashion e-commerce concept">
+  <meta property="og:description" content="A UI/UX concept by Aryan Semval, presented as an interactive Figma prototype.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alpine-vercel.vercel.app/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2320211f'/%3E%3Cpath d='M16 8 25 24H7Z' fill='%23fdfdfb'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    :root{color-scheme:light;--paper:#fdfdfb;--surface:#fff;--ink:#20211f;--muted:#777872;--line:#e8e8e2;--soft:#f5f5f1;--accent:#a1aa8d;--shadow:0 24px 70px rgba(31,32,28,.10)}
+    @font-face{font-family:"DM Sans";src:url(fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+    @font-face{font-family:"Playfair Display";src:url(fonts/playfair.woff2) format("woff2");font-weight:400 900;font-display:swap}
+    @font-face{font-family:"Playfair Display";src:url(fonts/playfair-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+
+    :root{color-scheme:light;--paper:#fdfdfb;--ink:#20211f;--muted:#6b6c66;--line:#e8e8e2;--soft:#f5f5f1;--sage:#a1aa8d;--sage-text:#66704f}
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:100px}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-    a{color:inherit}
-    .page{width:min(1440px,100%);margin:auto;padding:24px clamp(18px,5vw,76px) 28px}
-    .topbar{position:sticky;top:16px;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:18px;width:min(100%,1120px);margin:0 auto;padding:10px 12px 10px 20px;border:1px solid rgba(226,226,219,.9);border-radius:999px;background:rgba(253,253,251,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 28px rgba(28,29,25,.045)}
-    .brand{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-decoration:none;white-space:nowrap}
-    .brand-name{font-size:13px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
-    .brand-description{font-size:10px;font-weight:400;letter-spacing:.01em;text-transform:none;color:var(--muted)}
-    .nav-actions{display:flex;align-items:center;gap:7px}
-    .nav-link,.nav-cta{font-size:11px;font-weight:600;text-decoration:none;padding:10px 14px;border-radius:999px;transition:background .2s ease,color .2s ease}
-    .nav-link{color:#65665f}.nav-link:hover{background:var(--soft);color:var(--ink)}
-    .nav-cta{background:#242520;color:#fff;padding-inline:17px}.nav-cta:hover{background:#41433b}
-    .intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,.55fr);align-items:end;gap:50px;padding:clamp(76px,10vw,132px) 0 54px}
-    .eyebrow{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:#777d68;font-weight:700;margin:0 0 23px}
-    .eyebrow:before{content:"";width:23px;height:1px;background:var(--accent)}
-    h1{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(58px,8.2vw,112px);letter-spacing:-.065em;line-height:.91;margin:0;max-width:850px}
-    h1 em{font-weight:400;color:#8b9478}
-    .intro-copy{padding:0 0 7px;max-width:340px}
-    .intro-copy p{color:var(--muted);font-size:13px;line-height:1.9;margin:0 0 20px}
-    .project-meta{display:flex;flex-wrap:wrap;gap:8px}
-    .meta-pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:#66675f;font-size:10px;letter-spacing:.02em;background:rgba(255,255,255,.65)}
-    .section-top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 17px}
-    .section-title{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;margin:0}
-    .section-title:before{content:"";width:7px;height:7px;border-radius:50%;background:#a5ae91}
-    .section-note{font-size:11px;color:#92938c}
-    .stage{position:relative;padding:clamp(12px,2.2vw,25px);border:1px solid #e9e9e3;border-radius:22px;background:linear-gradient(145deg,#f7f7f3,#f0f0eb);overflow:hidden}
-    .stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#d9d9d1 .7px,transparent .7px);background-size:16px 16px;opacity:.34;pointer-events:none}
-    .laptop{position:relative;width:min(1080px,100%);margin:0 auto;padding:0 0 27px;filter:drop-shadow(0 22px 28px rgba(30,31,28,.10))}
-    .screen-shell{position:relative;background:#191a1b;border:1px solid #393a3b;border-radius:16px 16px 8px 8px;padding:12px 12px 11px}
-    .camera{position:absolute;top:4px;left:50%;width:4px;height:4px;border-radius:50%;background:#686a6c;z-index:2}
-    .screen{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#fff;border-radius:3px}
-    iframe{display:block;width:100%;height:100%;border:0;background:#fff}
-    .hinge{height:7px;width:34%;margin:0 auto;background:linear-gradient(#92959a,#d0d2d5 48%,#aeb1b6);border-radius:0 0 5px 5px}
-    .base{position:relative;height:17px;margin:0 -3.2%;background:linear-gradient(180deg,#e2e3e5 0%,#c4c6ca 48%,#999ca2 100%);clip-path:polygon(3.2% 0,96.8% 0,100% 75%,98% 100%,2% 100%,0 75%);border-radius:0 0 13px 13px}
-    .base:after{content:"";position:absolute;left:40%;top:0;width:20%;height:4px;background:#aeb1b6;border-radius:0 0 5px 5px}
-    .below-stage{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:19px 2px 0}
-    .below-stage p{margin:0;color:#85867f;font-size:11px;line-height:1.7}
-    .actions{display:flex;align-items:center;gap:9px;flex-shrink:0}
-    .open-link,.fullscreen{font:inherit;font-size:11px;font-weight:600;text-decoration:none;cursor:pointer;border-radius:999px;padding:10px 15px;transition:all .2s ease}
-    .open-link{color:#fff;background:#252621;border:1px solid #252621}.open-link:hover{background:#41433b;border-color:#41433b}
-    .fullscreen{color:#44453f;background:transparent;border:1px solid #dcdcd5}.fullscreen:hover{background:#fff;border-color:#c9c9c1}
-    .details{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:clamp(28px,6vw,80px);margin-top:64px;padding:clamp(25px,4vw,44px);border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.58)}
-    .about-copy .about-kicker{display:block;color:#85877b;font-size:10px;letter-spacing:.17em;text-transform:uppercase;font-weight:700;margin-bottom:15px}
-    .about-copy h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,46px);letter-spacing:-.045em;line-height:1.05;margin:0 0 16px}
-    .about-copy p{max-width:510px;color:var(--muted);font-size:13px;line-height:1.9;margin:0}
-    .about-meta{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:0 22px}
-    .about-meta-item{padding:17px 0;border-bottom:1px solid var(--line)}
-    .about-meta-item span{display:block;color:#8b8c84;font-size:9px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
-    .about-meta-item strong{font-size:13px;font-weight:600;color:var(--ink)}
-    footer{display:flex;justify-content:space-between;gap:16px;padding-top:23px;margin-top:50px;border-top:1px solid var(--line);font-size:10px;color:#92938c;letter-spacing:.04em}
-    footer a{text-decoration:none;color:#5f6059}
-    .screen:fullscreen{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;aspect-ratio:auto;border-radius:0;z-index:99999;background:#fff}
-    .screen:fullscreen iframe{width:100%;height:100%;min-width:100%;min-height:100%;border:0}
-    .screen:-webkit-full-screen{position:fixed;inset:0;width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;z-index:99999;background:#fff}
-    .screen:-webkit-full-screen iframe{width:100%;height:100%;min-width:100%;min-height:100%;border:0}
-    @media(max-width:760px){.page{padding:15px 14px 22px}.topbar{top:9px;padding:8px 9px 8px 13px}.brand-name{font-size:11px;letter-spacing:.1em}.brand-description{font-size:9px;max-width:190px;white-space:normal}.nav-link{display:none}.nav-cta{font-size:10px;padding:9px 13px}.intro{grid-template-columns:1fr;gap:23px;padding:76px 3px 36px}.intro-copy{max-width:520px}.intro-copy p{font-size:12px;margin-bottom:14px}h1{font-size:clamp(56px,14vw,88px)}.stage{padding:10px;border-radius:15px}.screen-shell{padding:7px 7px 6px;border-radius:9px 9px 4px 4px}.screen{aspect-ratio:16/9}.hinge{height:4px}.base{height:9px}.laptop{padding-bottom:16px}.section-note{display:none}.below-stage{align-items:flex-start;flex-direction:column}.actions{width:100%}.open-link,.fullscreen{flex:1;text-align:center}.details{grid-template-columns:1fr;margin-top:34px;padding:22px;gap:22px}.about-meta{grid-template-columns:1fr 1fr;gap:0 14px}.about-meta-item{padding:13px 0}.about-meta-item strong{font-size:12px}footer{flex-direction:column;margin-top:35px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-underline-offset:4px}
+    :focus-visible{outline:2px solid var(--sage-text);outline-offset:3px}
+    .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+    h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0}
+    h1{font-size:clamp(52px,9vw,96px);line-height:.95;letter-spacing:-.045em}
+    h1 em{color:var(--sage-text)}
+    h2{font-size:28px;line-height:1.2;letter-spacing:-.02em}
+    h3{font-size:15px;font-weight:600;margin:0 0 4px}
+    p{margin:0}
+    .muted{color:var(--muted)}
 
-    /* Case-study presentation system */
-    .eyebrow{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:#777d68;font-weight:700;margin:0 0 23px}
-    .eyebrow:before{content:"";width:23px;height:1px;background:var(--accent)}
-    .intro{align-items:end}
-    .case-study{margin-top:clamp(72px,9vw,124px)}
-    .case-heading{max-width:720px;margin-bottom:34px}
-    .case-kicker{display:block;color:#85877b;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin-bottom:14px}
-    .case-heading h2,.case-panel h3,.system-heading{font-family:"Playfair Display",Georgia,serif;font-weight:400;letter-spacing:-.045em}
-    .case-heading h2{font-size:clamp(38px,5.4vw,68px);line-height:.98;margin:0 0 18px}
-    .case-heading p,.case-panel p{color:var(--muted);font-size:13px;line-height:1.9;margin:0;max-width:680px}
-    .case-overview{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:clamp(28px,6vw,78px);padding:clamp(28px,4.5vw,54px);border:1px solid var(--line);border-radius:22px;background:#fff}
-    .overview-stats{display:grid;grid-template-columns:1fr 1fr;gap:22px 26px;align-content:center}
-    .overview-stat{border-top:1px solid var(--line);padding-top:13px}
-    .overview-stat span{display:block;color:#92938c;font-size:9px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
-    .overview-stat strong{font-size:13px;font-weight:600}
-    .case-split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-    .case-panel{padding:clamp(24px,3.5vw,38px);border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.72)}
-    .case-panel h3{font-size:clamp(27px,3vw,38px);line-height:1.05;margin:0 0 13px}
-    .case-panel ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:11px}
-    .case-panel li{display:flex;align-items:flex-start;gap:10px;color:#55564f;font-size:12px;line-height:1.7}
-    .case-panel li:before{content:"";flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:7px}
-    .case-note{display:block;margin-top:16px;color:#92938c;font-size:10px;line-height:1.7}
-    .process-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
-    .process-card{padding:22px 19px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.72);min-height:142px}
-    .process-card span{display:block;color:#92938c;font-size:10px;letter-spacing:.12em;margin-bottom:25px}
-    .process-card strong{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
-    .process-card p{font-size:11px;line-height:1.7;color:var(--muted);margin:0}
-    .flow-wrap{padding:clamp(24px,4vw,42px);border:1px solid var(--line);border-radius:20px;background:#f7f7f3}
-    .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:center}
-    .flow-step{position:relative;min-height:104px;display:flex;flex-direction:column;justify-content:center;padding:18px;border:1px solid #e2e2da;border-radius:14px;background:#fff}
-    .flow-step:not(:last-child):after{content:"→";position:absolute;right:-12px;top:50%;transform:translate(50%,-50%);z-index:1;color:#929985;font-size:18px}
-    .flow-step span{font-size:9px;color:#92938c;letter-spacing:.14em;text-transform:uppercase;margin-bottom:9px}
-    .flow-step strong{font-size:13px;font-weight:600}
-    .system-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-    .system-card{padding:clamp(22px,3vw,32px);border:1px solid var(--line);border-radius:18px;background:#fff}
-    .system-heading{font-size:30px;margin:0 0 18px}
-    .swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
-    .swatch{min-width:0}
-    .swatch-chip{height:58px;border:1px solid rgba(0,0,0,.07);border-radius:9px;margin-bottom:9px}
-    .swatch strong{display:block;font-size:9px;font-weight:600;overflow-wrap:anywhere}
-    .swatch span{display:block;font-size:9px;color:#92938c;margin-top:3px}
-    .type-sample{padding:16px 0;border-top:1px solid var(--line)}
-    .type-sample:first-of-type{border-top:0;padding-top:0}
-    .type-sample .display{font-family:"Playfair Display",Georgia,serif;font-size:35px;line-height:1.1;letter-spacing:-.04em}
-    .type-sample .body-sample{font-family:"DM Sans",sans-serif;font-size:16px;font-weight:500}
-    .type-sample small{display:block;color:#92938c;font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px}
-    .principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-    .principle{padding:22px;border-top:1px solid #cfd2c4;background:rgba(255,255,255,.45)}
-    .principle strong{display:block;font-size:13px;margin-bottom:8px}
-    .principle p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
-    .scope-note{display:flex;gap:13px;align-items:flex-start;padding:19px 21px;border:1px solid #e4e4dc;border-radius:14px;background:#f5f5f0;margin-top:20px}
-    .scope-note strong{display:block;font-size:11px;margin-bottom:5px}
-    .scope-note p{margin:0;color:#777872;font-size:11px;line-height:1.7}
-    .case-end{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(26px,4vw,42px);margin-top:18px;border-radius:20px;background:#242520;color:#fff}
-    .case-end h3{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,3.8vw,42px);font-weight:400;letter-spacing:-.04em;margin:0 0 8px}
-    .case-end p{color:#c7c8c0;font-size:12px;line-height:1.8;margin:0;max-width:560px}
-    .case-end a{flex-shrink:0;padding:12px 17px;border-radius:999px;background:#fdfdfb;color:#242520;text-decoration:none;font-size:11px;font-weight:700}
-    .nav-link{white-space:nowrap}
-    .screen:fullscreen,.screen:-webkit-full-screen{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important;z-index:2147483647}
-    .screen:fullscreen iframe,.screen:-webkit-full-screen iframe{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;border:0!important;margin:0!important;padding:0!important}
-    @media(max-width:900px){
-      .process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .overview-stats{gap:17px}
-    }
-    @media(max-width:760px){
-      .topbar{border-radius:22px;align-items:flex-start;flex-wrap:wrap}
-      .nav-actions{gap:3px;width:100%;justify-content:space-between}
-      .nav-link{display:inline-flex;padding:9px 8px;font-size:9px}
-      .nav-cta{padding:9px 11px;font-size:9px;white-space:nowrap}
-      .intro{padding-top:74px}
-      .case-study{margin-top:64px}
-      .case-overview,.case-split,.system-grid{grid-template-columns:1fr}
-      .case-overview{padding:24px}
-      .overview-stats{grid-template-columns:1fr 1fr}
-      .flow{grid-template-columns:1fr 1fr}
-      .flow-step:not(:last-child):after{display:none}
-      .principles{grid-template-columns:1fr}
-      .case-end{align-items:flex-start;flex-direction:column}
-      .case-end a{width:100%;text-align:center}
-    }
-    @media(max-width:420px){
-      .brand-description{max-width:145px}
-      .nav-link{font-size:8px;padding-inline:6px}
-      .nav-cta{font-size:8px;padding-inline:9px}
-      .swatches{gap:6px}
-      .swatch-chip{height:44px}
-      .process-card{padding:17px;min-height:130px}
-    }
-    @media(prefers-reduced-motion:reduce){.nav-link,.nav-cta,.open-link,.fullscreen{transition:none!important}}
+    header,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding-block:22px;font-size:14px}
+    header{border-bottom:1px solid var(--line)}
+    .brand{font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+    nav{display:flex;gap:24px}
+    nav a,footer a{text-decoration:none;padding-block:6px}
+    nav a:hover,footer a:hover{text-decoration:underline}
 
+    .intro{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:end;padding-block:96px 56px}
+    .meta{margin-top:16px;font-size:13px;color:var(--muted)}
+
+    .screen{aspect-ratio:16/9;border:1px solid var(--line);background:var(--soft)}
+    .screen:fullscreen{aspect-ratio:auto;border:0}
+    iframe{display:block;width:100%;height:100%;border:0}
+    .actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:16px}
+    .button{font:600 14px/1 "DM Sans",system-ui,sans-serif;padding:14px 20px;border:1px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer}
+    .button.primary{background:var(--ink);color:var(--paper)}
+    .button[hidden]{display:none}
+
+    #case-study{margin-top:96px}
+    .row{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;padding-block:48px;border-top:1px solid var(--line)}
+    .body{max-width:640px}
+    .body>*+*{margin-top:20px}
+    ol,ul{margin:0;padding:0;list-style:none}
+    ol{counter-reset:step}
+    ol li{counter-increment:step;display:grid;grid-template-columns:36px 1fr;padding-block:14px;border-top:1px solid var(--line)}
+    ol li:first-child{border-top:0;padding-top:0}
+    ol li::before{content:"0" counter(step);color:var(--sage-text);font-size:13px}
+    .flow{font-weight:600}
+    .swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;font-size:12px}
+    .swatches i{display:block;height:56px;border:1px solid rgba(0,0,0,.08);margin-bottom:6px;background:var(--c)}
+    .swatches span{display:block;color:var(--muted)}
+    .specimen{font-family:"Playfair Display",Georgia,serif;font-size:30px}
+    footer{border-top:1px solid var(--line);color:var(--muted)}
+
+    @media(max-width:720px){
+      .intro,.row{grid-template-columns:minmax(0,1fr);gap:20px}
+      .intro{padding-block:56px 32px}
+      #case-study{margin-top:56px}
+      .row{padding-block:36px}
+      .actions .button{flex:1;text-align:center}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
-  <main class="page">
-    <header class="topbar">
-      <div class="brand" aria-label="Alpine"><span class="brand-name">Alpine</span></div>
-      <nav class="nav-actions" aria-label="Project navigation">
-        <a class="nav-link" href="#case-study">Case study</a>
-        <a class="nav-link" href="#prototype">Prototype</a>
-        <a class="nav-link" href="#about">About</a>
-        <a class="nav-cta" href="https://aryan-uiux-portfolio.vercel.app/" target="_blank" rel="noreferrer">Portfolio ↗</a>
-      </nav>
-    </header>
-    <section class="intro">
+  <header class="wrap">
+    <a class="brand" href="#top">Alpine</a>
+    <nav aria-label="Main">
+      <a href="#prototype">Prototype</a>
+      <a href="#case-study">Case study</a>
+      <a href="https://aryan-uiux-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="top">
+    <div class="intro">
+      <h1>Modern <em>essentials.</em></h1>
       <div>
-        <p class="eyebrow">Selected work · E-commerce experience</p>
-        <h1>Modern<br><em>essentials.</em></h1>
+        <p class="muted">A fashion e-commerce concept focused on clear product discovery, effortless browsing and a refined shopping journey.</p>
+        <p class="meta">UI/UX design by Aryan Semval · Figma · 2026</p>
       </div>
-      <div class="intro-copy">
-        <p>A thoughtfully designed fashion e-commerce experience focused on clear product discovery, effortless browsing, and a refined shopping journey.</p>
-        <div class="project-meta"><span class="meta-pill">UI / UX Design</span><span class="meta-pill">E-commerce</span><span class="meta-pill">Figma Prototype</span></div>
-      </div>
-    </section>
+    </div>
+
     <section id="prototype" aria-label="Interactive Figma prototype">
-
-      <div class="stage">
-        <div class="laptop" id="laptop">
-          <div class="screen-shell">
-            <span class="camera" aria-hidden="true"></span>
-            <div class="screen">
-              <iframe id="figmaPrototype" title="Alpine interactive Figma prototype" src="https://www.figma.com/embed?embed_host=share&amp;hide-ui=1&amp;scaling=scale-down-width&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FmNQzHJDImi9YEKN412ODrl%2FAryan-Semwal%3Fnode-id%3D3419-15244%26t%3Dx78UUPTCSDtdY6os-1" allowfullscreen loading="eager"></iframe>
-            </div>
-          </div>
-          <div class="hinge" aria-hidden="true"></div>
-          <div class="base" aria-hidden="true"></div>
-        </div>
+      <div class="screen">
+        <iframe title="Alpine interactive Figma prototype" src="https://www.figma.com/embed?embed_host=share&amp;hide-ui=1&amp;scaling=scale-down-width&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FmNQzHJDImi9YEKN412ODrl%2FAryan-Semwal%3Fnode-id%3D3419-15244%26t%3Dx78UUPTCSDtdY6os-1" allowfullscreen></iframe>
       </div>
-      <div class="below-stage">
-        
-        <div class="actions">
-          <button class="fullscreen" id="fullscreenBtn" type="button">View fullscreen ↗</button>
-          <a class="open-link" href="https://www.figma.com/proto/mNQzHJDImi9YEKN412ODrl/Aryan-Semwal?node-id=3419-15244&amp;t=x78UUPTCSDtdY6os-1" target="_blank" rel="noreferrer">Open in Figma ↗</a>
-        </div>
-      </div>
-    </section>
-    <section class="details" id="about" aria-label="About the project">
-      <div class="about-copy">
-        <span class="about-kicker">A little about Alpine</span>
-        <h2>Designed with clarity<br>and intention.</h2>
-        <p>Alpine is a modern fashion e-commerce concept focused on making product discovery feel simple, intuitive, and enjoyable. The experience brings together thoughtful interface design and a clear shopping journey.</p>
-      </div>
-      <div class="about-meta" aria-label="Project information">
-        <div class="about-meta-item"><span>Created by</span><strong>Aryan Semval</strong></div>
-        <div class="about-meta-item"><span>Year</span><strong>2026</strong></div>
-        <div class="about-meta-item"><span>My role</span><strong>UI/UX Designer</strong></div>
-        <div class="about-meta-item"><span>Project type</span><strong>E-commerce Website</strong></div>
-        <div class="about-meta-item"><span>Designed with</span><strong>Figma</strong></div>
-        <div class="about-meta-item"><span>Focus</span><strong>UI · UX · Prototyping</strong></div>
+      <div class="actions">
+        <button class="button" type="button" id="fullscreen" hidden>View fullscreen</button>
+        <a class="button primary" href="https://www.figma.com/proto/mNQzHJDImi9YEKN412ODrl/Aryan-Semwal?node-id=3419-15244&amp;t=x78UUPTCSDtdY6os-1" target="_blank" rel="noopener noreferrer">Open in Figma ↗</a>
       </div>
     </section>
 
-    <section class="case-study" id="case-study" aria-labelledby="case-study-title">
-      <header class="case-heading">
-        <span class="case-kicker">The thinking behind the interface</span>
-        <h2 id="case-study-title">A considered approach to everyday style.</h2>
-        <p>Alpine explores how a fashion storefront can feel calm, clear and visually distinctive while keeping the path from discovery to product evaluation easy to understand.</p>
-      </header>
-
-      <div class="case-overview">
-        <div class="case-panel" style="border:0;padding:0;background:transparent">
-          <span class="case-kicker">Project overview</span>
-          <h3>More than a visual refresh.</h3>
-          <p>Alpine is a fashion e-commerce design concept presented as an interactive Figma prototype. The work focuses on the experience around discovering products, understanding the offer and moving through a considered shopping journey.</p>
-          <span class="case-note">This portfolio page documents the design concept and its visual direction. It does not claim live commerce infrastructure.</span>
+    <div id="case-study">
+      <section class="row">
+        <h2>The challenge</h2>
+        <div class="body">
+          <p>How might shopping feel simpler and more considered, balancing a strong fashion identity with the clarity people need to browse and evaluate products?</p>
+          <p class="muted">The goals: a consistent visual hierarchy, intuitive discovery, readable product information and a coherent experience across screen sizes. These are design goals for a concept, not findings from user research.</p>
         </div>
-        <div class="overview-stats" aria-label="Project facts">
-          <div class="overview-stat"><span>Project</span><strong>Alpine</strong></div>
-          <div class="overview-stat"><span>Discipline</span><strong>UI / UX Design</strong></div>
-          <div class="overview-stat"><span>Format</span><strong>Interactive prototype</strong></div>
-          <div class="overview-stat"><span>Design tool</span><strong>Figma</strong></div>
-          <div class="overview-stat"><span>Designer</span><strong>Aryan Semval</strong></div>
-          <div class="overview-stat"><span>Year</span><strong>2026</strong></div>
-        </div>
-      </div>
+      </section>
 
-      <div class="case-split">
-        <article class="case-panel">
-          <span class="case-kicker">Design challenge</span>
-          <h3>How might shopping feel simpler and more considered?</h3>
-          <p>The central design question is how to balance a strong fashion identity with the clarity people need when browsing and evaluating products.</p>
-          <ul>
-            <li>Give product discovery a clear visual starting point.</li>
-            <li>Keep navigation and page hierarchy easy to scan.</li>
-            <li>Make product-focused content feel calm rather than crowded.</li>
+      <section class="row">
+        <h2>Process</h2>
+        <ol class="body">
+          <li><div><h3>Define the experience</h3><p class="muted">Set the direction and the key browsing tasks.</p></div></li>
+          <li><div><h3>Shape the journey</h3><p class="muted">Arrange information and navigation into clear steps.</p></div></li>
+          <li><div><h3>Build the visual language</h3><p class="muted">Apply type, colour, spacing and components consistently.</p></div></li>
+          <li><div><h3>Prototype</h3><p class="muted">Connect the screens in Figma.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="row">
+        <h2>Shopping flow</h2>
+        <div class="body">
+          <p class="flow">Explore the store → Browse collections → Review a product → Continue shopping</p>
+          <p class="muted">A conceptual model of the intended journey.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Visual system</h2>
+        <div class="body">
+          <ul class="swatches">
+            <li><i style="--c:#fdfdfb"></i>Paper<span>#FDFDFB</span></li>
+            <li><i style="--c:#20211f"></i>Ink<span>#20211F</span></li>
+            <li><i style="--c:#a1aa8d"></i>Sage<span>#A1AA8D</span></li>
+            <li><i style="--c:#e8e8e2"></i>Line<span>#E8E8E2</span></li>
+            <li><i style="--c:#f5f5f1"></i>Soft<span>#F5F5F1</span></li>
           </ul>
-          <span class="case-note">These are design challenges explored by the concept, not claims from formal user research.</span>
-        </article>
-        <article class="case-panel">
-          <span class="case-kicker">Project goals</span>
-          <h3>Clarity at every step.</h3>
-          <p>The intended experience is guided by a small set of practical interface goals.</p>
-          <ul>
-            <li>Establish a consistent visual hierarchy.</li>
-            <li>Support intuitive product discovery.</li>
-            <li>Present information in a readable, structured way.</li>
-            <li>Maintain a coherent experience across screen sizes.</li>
-          </ul>
-        </article>
-      </div>
-
-      <section style="margin-top:58px" aria-labelledby="audience-title">
-        <div class="case-heading">
-          <span class="case-kicker">Audience & approach</span>
-          <h2 id="audience-title">Designed around the browsing mindset.</h2>
-          <p>The concept is intended for people exploring contemporary fashion online. This is a positioning assumption for the design exercise, not a research-validated persona or demographic profile.</p>
-        </div>
-        <div class="principles">
-          <article class="principle"><strong>Discover with ease</strong><p>Help visitors orient themselves quickly and understand where to explore next.</p></article>
-          <article class="principle"><strong>Evaluate with clarity</strong><p>Give product information a clear hierarchy so important details are easy to find.</p></article>
-          <article class="principle"><strong>Move with confidence</strong><p>Use consistent actions and predictable patterns throughout the intended shopping journey.</p></article>
+          <p class="specimen">Playfair Display</p>
+          <p class="muted">Headings in Playfair Display, body and interface text in DM Sans. These are the tokens of this presentation page.</p>
         </div>
       </section>
 
-      <section style="margin-top:64px" aria-labelledby="process-title">
-        <div class="case-heading">
-          <span class="case-kicker">Design process</span>
-          <h2 id="process-title">From structure to interaction.</h2>
-          <p>A concise design workflow for shaping the concept and refining its interface.</p>
-        </div>
-        <div class="process-grid">
-          <article class="process-card"><span>01 / STRUCTURE</span><strong>Define the experience</strong><p>Clarify the project direction and the key browsing tasks the interface should support.</p></article>
-          <article class="process-card"><span>02 / ORGANISE</span><strong>Shape the journey</strong><p>Arrange information and navigation around clear, recognisable steps.</p></article>
-          <article class="process-card"><span>03 / DESIGN</span><strong>Build the visual language</strong><p>Apply typography, colour, spacing and components consistently.</p></article>
-          <article class="process-card"><span>04 / PROTOTYPE</span><strong>Connect the experience</strong><p>Use Figma to present the concept as an interactive prototype.</p></article>
+      <section class="row">
+        <h2>Scope</h2>
+        <div class="body">
+          <p>Alpine is a design concept, not a live store. It has no product catalogue, accounts, cart, checkout, payments or order fulfilment.</p>
+          <p class="muted">Next: test the flow with real users, and check responsive layouts and accessibility in a working build.</p>
         </div>
       </section>
-
-      <section style="margin-top:64px" aria-labelledby="architecture-title">
-        <div class="case-heading">
-          <span class="case-kicker">Information architecture</span>
-          <h2 id="architecture-title">A simple model for the shopping journey.</h2>
-          <p>This diagram communicates the intended high-level flow of a fashion storefront. It is a conceptual model, not a claim that each step is implemented as a live route on this portfolio website.</p>
-        </div>
-        <div class="flow-wrap">
-          <div class="flow" aria-label="Conceptual shopping flow">
-            <div class="flow-step"><span>01 · Discover</span><strong>Explore the store</strong></div>
-            <div class="flow-step"><span>02 · Browse</span><strong>Explore collections</strong></div>
-            <div class="flow-step"><span>03 · Evaluate</span><strong>Review a product</strong></div>
-            <div class="flow-step"><span>04 · Continue</span><strong>Shopping journey</strong></div>
-          </div>
-          <span class="case-note">Specific category, product, account, wishlist, cart and checkout screens should be documented against the corresponding Figma frames before being described as completed features.</span>
-        </div>
-      </section>
-
-      <section style="margin-top:64px" aria-labelledby="system-title">
-        <div class="case-heading">
-          <span class="case-kicker">Visual design system</span>
-          <h2 id="system-title">Quiet tones. Clear hierarchy.</h2>
-          <p>The following tokens are taken from the current Alpine presentation stylesheet, rather than invented brand guidelines.</p>
-        </div>
-        <div class="system-grid">
-          <article class="system-card">
-            <h3 class="system-heading">Colour palette</h3>
-            <div class="swatches">
-              <div class="swatch"><div class="swatch-chip" style="background:#fdfdfb"></div><strong>Paper</strong><span>#FDFDFB</span></div>
-              <div class="swatch"><div class="swatch-chip" style="background:#20211f"></div><strong>Ink</strong><span>#20211F</span></div>
-              <div class="swatch"><div class="swatch-chip" style="background:#a1aa8d"></div><strong>Sage</strong><span>#A1AA8D</span></div>
-              <div class="swatch"><div class="swatch-chip" style="background:#e8e8e2"></div><strong>Line</strong><span>#E8E8E2</span></div>
-              <div class="swatch"><div class="swatch-chip" style="background:#f5f5f1"></div><strong>Soft</strong><span>#F5F5F1</span></div>
-            </div>
-          </article>
-          <article class="system-card">
-            <h3 class="system-heading">Typography</h3>
-            <div class="type-sample"><div class="display">Modern essentials.</div><small>Playfair Display · Editorial headings</small></div>
-            <div class="type-sample"><div class="body-sample">Clear, readable interface text.</div><small>DM Sans · Body and interface</small></div>
-          </article>
-        </div>
-        <div class="principles">
-          <article class="principle"><strong>Whitespace</strong><p>Give content room to breathe and let the hierarchy do the work.</p></article>
-          <article class="principle"><strong>Subtle surfaces</strong><p>Use restrained borders and soft neutral surfaces to separate content.</p></article>
-          <article class="principle"><strong>Consistent controls</strong><p>Keep button shapes, spacing and interaction feedback predictable.</p></article>
-        </div>
-      </section>
-
-      <section style="margin-top:64px" aria-labelledby="learnings-title">
-        <div class="case-heading">
-          <span class="case-kicker">Key design takeaways</span>
-          <h2 id="learnings-title">A useful balance between expression and usability.</h2>
-        </div>
-        <div class="case-split">
-          <article class="case-panel"><h3>What the concept prioritises</h3><ul><li>Editorial typography without sacrificing readability.</li><li>A restrained palette that supports the fashion direction.</li><li>Clear separation between browsing content and key actions.</li></ul></article>
-          <article class="case-panel"><h3>What could be explored next</h3><ul><li>Validate the shopping flow with real user feedback.</li><li>Review product and category screens against the final prototype.</li><li>Test responsive layouts and accessibility in a functioning build.</li></ul></article>
-        </div>
-      </section>
-
-      <div class="scope-note">
-        <div aria-hidden="true">ⓘ</div>
-        <div><strong>Prototype scope</strong><p>This website is a portfolio presentation of the Alpine Figma concept. It does not currently connect to a product catalogue, customer accounts, live cart service, checkout backend, payment gateway or order fulfilment system. Those require separate implementation and verified integrations.</p></div>
-      </div>
-
-      <div class="case-end">
-        <div><h3>Explore Alpine in Figma.</h3><p>Open the interactive prototype to experience the design directly. The embedded preview is the actual project prototype, not a generated screenshot.</p></div>
-        <a href="https://www.figma.com/proto/mNQzHJDImi9YEKN412ODrl/Aryan-Semwal?node-id=3419-15244&t=x78UUPTCSDtdY6os-1" target="_blank" rel="noreferrer">Open prototype ↗</a>
-      </div>
-    </section>
-
-    <footer>
-      <span>ALPINE </span>
-      <a href="https://aryan-uiux-portfolio.vercel.app/" target="_blank" rel="noreferrer">Aryan Semval ↗</a>
-    </footer>
+    </div>
   </main>
+
+  <footer class="wrap">
+    <span>Alpine · 2026</span>
+    <a href="https://aryan-uiux-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Aryan Semval ↗</a>
+  </footer>
+
   <script>
-    const prototypeScreen = document.querySelector('.screen');
-    const fullscreenBtn = document.getElementById('fullscreenBtn');
-    fullscreenBtn.addEventListener('click', async () => {
-      try {
-        if (!document.fullscreenElement) await prototypeScreen.requestFullscreen();
-        else await document.exitFullscreen();
-      } catch (error) {
-        window.open('https://www.figma.com/proto/mNQzHJDImi9YEKN412ODrl/Aryan-Semwal?node-id=3419-15244&t=x78UUPTCSDtdY6os-1', '_blank', 'noopener');
-      }
-    });
-    document.addEventListener('fullscreenchange', () => {
-      fullscreenBtn.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'View fullscreen ↗';
-    });
+    const button = document.getElementById('fullscreen');
+    const screenBox = document.querySelector('.screen');
+    if (document.fullscreenEnabled) {
+      button.hidden = false;
+      button.addEventListener('click', () => screenBox.requestFullscreen());
+    }
   </script>
 </body>
 </html>
