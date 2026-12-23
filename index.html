@@ -10,6 +10,12 @@
   <meta property="og:description" content="A UI/UX concept by Aryan Semval, presented as an interactive Figma prototype.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alpine-vercel.vercel.app/">
+  <meta property="og:image" content="https://alpine-vercel.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alpine: Modern essentials.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://alpine-vercel.vercel.app/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2320211f'/%3E%3Cpath d='M16 8 25 24H7Z' fill='%23fdfdfb'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,14 +40,16 @@
     h1,h2{text-wrap:balance}
     .muted{color:var(--muted)}
 
-    header,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding-block:22px;font-size:14px}
+    header,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 24px;padding-block:14px;font-size:14px}
     header{border-bottom:1px solid var(--line)}
     .brand{font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
     nav{display:flex;gap:4px;margin-right:-12px}
-    nav a,footer a{text-decoration:none;font-weight:500;padding:8px 12px;border-radius:var(--r-sm);transition:background-color var(--ease),color var(--ease)}
+    nav a,footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500;padding:0 12px;border-radius:var(--r-sm);transition:background-color var(--ease),color var(--ease)}
     nav a:hover,footer a:hover{background:var(--soft);color:var(--ink)}
     footer a{margin-right:-12px}
-    .brand{border-radius:4px}
+    .brand{display:inline-flex;align-items:center;min-height:44px;border-radius:4px}
+    .skip{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 16px;border-radius:var(--r-sm);background:var(--ink);color:var(--paper)}
+    .skip:focus{top:12px}
     section[id],#case-study{scroll-margin-top:24px}
 
     .intro{text-align:center;padding-block:clamp(56px,8vw,96px) clamp(48px,6vw,72px)}
@@ -57,18 +65,23 @@
     .base{position:relative;height:clamp(9px,1.8vw,18px);background:linear-gradient(#f1f1ed,#cfd0ca 45%,#a4a69e);border-radius:2px 2px 14px 14px/2px 2px 100% 100%;box-shadow:0 14px 18px -14px rgba(32,33,31,.45)}
     .base::after{content:"";position:absolute;top:0;left:43%;width:14%;height:40%;background:#b4b6ae;border-radius:0 0 8px 8px}
     .screen.expanded{position:fixed;inset:0;z-index:100;width:100%;height:100vh;height:100dvh;aspect-ratio:auto;background:var(--paper);border-radius:0}
-    .close{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:1}
-    .button.close{display:none}
-    .expanded .close{display:inline-flex;background:var(--ink);color:var(--paper)}
+    .bar{position:relative;z-index:1;display:none;justify-content:flex-end;align-items:center;gap:16px;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));border-bottom:1px solid var(--line)}
+    .expanded{display:flex;flex-direction:column}
+    .expanded .bar{display:flex}
+    .expanded iframe{flex:1;min-height:0}
+    .hint{display:none;margin-right:auto;font-size:13px;color:var(--muted)}
+    @media(orientation:portrait) and (max-width:720px){.hint{display:block}}
+    .close{background:var(--ink);border-color:var(--ink);color:var(--paper);min-height:44px}
     body.locked{overflow:hidden}
     .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
     .button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;color:var(--ink);font:600 14px/1 "DM Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color var(--ease),border-color var(--ease),transform var(--ease)}
     .button:hover{background:var(--soft);border-color:var(--sage)}
     .button:active{transform:translateY(1px)}
+    .button[hidden]{display:none}
     .button.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-    .button.primary:hover,.expanded .close:hover{background:var(--ink-hover);border-color:var(--ink-hover)}
+    .button.primary:hover,.button.close:hover{background:var(--ink-hover);border-color:var(--ink-hover)}
     
-    #case-study{max-width:1032px;margin:clamp(64px,9vw,112px) auto 0}
+    #case-study{margin:clamp(64px,9vw,112px) auto 0}
     .row{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line);text-align:center}
     .row h2{font-size:clamp(34px,5vw,52px);line-height:1.1;letter-spacing:-.035em;margin-bottom:clamp(28px,4vw,44px)}
     .body{max-width:640px;margin-inline:auto;color:var(--muted);font-size:clamp(16px,1.5vw,18px);text-wrap:balance}
@@ -116,12 +129,14 @@
       header nav a{padding-inline:8px}
       header{column-gap:12px}
     }
+    @media(max-width:359px){header nav{gap:0;font-size:13px}header nav a{padding-inline:7px}.brand{width:100%}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   </style>
 </head>
-<body>
+<body id="page">
+  <a class="skip" href="#top">Skip to content</a>
   <header class="wrap">
-    <a class="brand" href="#top">Alpine</a>
+    <a class="brand" href="#page">Alpine</a>
     <nav aria-label="Main">
       <a href="#prototype">Prototype</a>
       <a href="#case-study">Case study</a>
@@ -129,7 +144,7 @@
     </nav>
   </header>
 
-  <main class="wrap" id="top">
+  <main class="wrap" id="top" tabindex="-1">
     <div class="intro">
       <h1>Modern <em>essentials.</em></h1>
       <p class="lede">A fashion e-commerce concept focused on clear product discovery, effortless browsing and a refined shopping journey.</p>
@@ -140,15 +155,15 @@
       <div class="laptop">
         <div class="lid">
           <div class="screen">
+            <div class="bar"><span class="hint">Rotate your phone for a larger view</span><button class="button close" type="button">Close</button></div>
             <span class="loading" aria-hidden="true">Loading prototype…</span>
             <iframe title="Alpine interactive Figma prototype" src="https://www.figma.com/embed?embed_host=share&amp;hide-ui=1&amp;scaling=scale-down-width&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FmNQzHJDImi9YEKN412ODrl%2FAryan-Semwal%3Fnode-id%3D3419-15244%26t%3Dx78UUPTCSDtdY6os-1" allowfullscreen></iframe>
-            <button class="button close" type="button">Close</button>
           </div>
         </div>
         <div class="base" aria-hidden="true"></div>
       </div>
       <div class="actions">
-        <button class="button" type="button" id="fullscreen">View fullscreen</button>
+        <button class="button" type="button" id="fullscreen" hidden>View fullscreen</button>
         <a class="button primary" href="https://www.figma.com/proto/mNQzHJDImi9YEKN412ODrl/Aryan-Semwal?node-id=3419-15244&amp;t=x78UUPTCSDtdY6os-1" target="_blank" rel="noopener noreferrer">Open in Figma ↗</a>
       </div>
     </section>
@@ -207,6 +222,7 @@
 
   <footer class="wrap">
     <span>Alpine · 2026</span>
+    <a href="#page">Back to top ↑</a>
     <a href="https://aryan-uiux-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Aryan Semval ↗</a>
   </footer>
 
@@ -217,12 +233,23 @@
 
     // The CSS class fills the viewport everywhere, including iPhone, which
     // has no element fullscreen. The iframe never moves, so it keeps its place.
+    // Everything outside the expanded screen is made inert so focus stays in it.
+    function setInert(on) {
+      for (let node = screenBox; node !== document.body; node = node.parentElement) {
+        for (const other of node.parentElement.children) {
+          if (other !== node && other.tagName !== 'SCRIPT') other.inert = on;
+        }
+      }
+    }
+
     function setExpanded(on) {
+      setInert(on);
       screenBox.classList.toggle('expanded', on);
       document.body.classList.toggle('locked', on);
       (on ? closeButton : openButton).focus({ preventScroll: true });
     }
 
+    openButton.hidden = false;
     openButton.addEventListener('click', () => {
       setExpanded(true);
       screenBox.requestFullscreen?.().catch(() => {});
