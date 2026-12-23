@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fdfdfb">
   <title>Alpine — Fashion e-commerce concept by Aryan Semval</title>
   <meta name="description" content="Alpine is a fashion e-commerce UI/UX concept by Aryan Semval, presented as an interactive Figma prototype.">
@@ -43,10 +43,19 @@
     .intro{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:end;padding-block:96px 56px}
     .meta{margin-top:16px;font-size:13px;color:var(--muted)}
 
-    .screen{aspect-ratio:16/9;border:1px solid var(--line);background:var(--soft)}
-    .screen:fullscreen{aspect-ratio:auto;border:0}
-    iframe{display:block;width:100%;height:100%;border:0}
-    .actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:16px}
+    .laptop{max-width:1032px;margin-inline:auto}
+    .lid{position:relative;width:87%;margin-inline:auto;padding:1.6% 1.2% 1.8%;background:#151614;border:1px solid #55574f;border-radius:18px 18px 4px 4px;box-shadow:0 24px 48px -28px rgba(32,33,31,.35)}
+    .lid::before{content:"";position:absolute;top:.6%;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#454842}
+    .screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--soft)}
+    .loading{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--muted)}
+    iframe{position:relative;display:block;width:100%;height:100%;border:0}
+    .base{position:relative;height:clamp(9px,1.8vw,18px);background:linear-gradient(#f1f1ed,#cfd0ca 45%,#a4a69e);border-radius:2px 2px 14px 14px/2px 2px 100% 100%;box-shadow:0 14px 18px -14px rgba(32,33,31,.45)}
+    .base::after{content:"";position:absolute;top:0;left:43%;width:14%;height:40%;background:#b4b6ae;border-radius:0 0 8px 8px}
+    .screen.expanded{position:fixed;inset:0;z-index:100;width:100%;height:100vh;height:100dvh;aspect-ratio:auto;background:var(--paper)}
+    .close{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:1;display:none}
+    .expanded .close{display:block;background:var(--ink);color:var(--paper)}
+    body.locked{overflow:hidden}
+    .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
     .button{font:600 14px/1 "DM Sans",system-ui,sans-serif;padding:14px 20px;border:1px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer}
     .button.primary{background:var(--ink);color:var(--paper)}
     .button[hidden]{display:none}
@@ -72,6 +81,8 @@
       .intro{padding-block:56px 32px}
       #case-study{margin-top:56px}
       .row{padding-block:36px}
+      .lid{width:92%;border-radius:10px 10px 2px 2px}
+      .lid::before{display:none}
       .actions .button{flex:1;text-align:center}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -97,11 +108,18 @@
     </div>
 
     <section id="prototype" aria-label="Interactive Figma prototype">
-      <div class="screen">
-        <iframe title="Alpine interactive Figma prototype" src="https://www.figma.com/embed?embed_host=share&amp;hide-ui=1&amp;scaling=scale-down-width&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FmNQzHJDImi9YEKN412ODrl%2FAryan-Semwal%3Fnode-id%3D3419-15244%26t%3Dx78UUPTCSDtdY6os-1" allowfullscreen></iframe>
+      <div class="laptop">
+        <div class="lid">
+          <div class="screen">
+            <span class="loading" aria-hidden="true">Loading prototype…</span>
+            <iframe title="Alpine interactive Figma prototype" src="https://www.figma.com/embed?embed_host=share&amp;hide-ui=1&amp;scaling=scale-down-width&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FmNQzHJDImi9YEKN412ODrl%2FAryan-Semwal%3Fnode-id%3D3419-15244%26t%3Dx78UUPTCSDtdY6os-1" allowfullscreen></iframe>
+            <button class="button close" type="button">Close</button>
+          </div>
+        </div>
+        <div class="base" aria-hidden="true"></div>
       </div>
       <div class="actions">
-        <button class="button" type="button" id="fullscreen" hidden>View fullscreen</button>
+        <button class="button" type="button" id="fullscreen">View fullscreen</button>
         <a class="button primary" href="https://www.figma.com/proto/mNQzHJDImi9YEKN412ODrl/Aryan-Semwal?node-id=3419-15244&amp;t=x78UUPTCSDtdY6os-1" target="_blank" rel="noopener noreferrer">Open in Figma ↗</a>
       </div>
     </section>
@@ -164,12 +182,32 @@
   </footer>
 
   <script>
-    const button = document.getElementById('fullscreen');
+    const openButton = document.getElementById('fullscreen');
     const screenBox = document.querySelector('.screen');
-    if (document.fullscreenEnabled) {
-      button.hidden = false;
-      button.addEventListener('click', () => screenBox.requestFullscreen());
+    const closeButton = screenBox.querySelector('.close');
+
+    // The CSS class fills the viewport everywhere, including iPhone, which
+    // has no element fullscreen. The iframe never moves, so it keeps its place.
+    function setExpanded(on) {
+      screenBox.classList.toggle('expanded', on);
+      document.body.classList.toggle('locked', on);
+      (on ? closeButton : openButton).focus({ preventScroll: true });
     }
+
+    openButton.addEventListener('click', () => {
+      setExpanded(true);
+      screenBox.requestFullscreen?.().catch(() => {});
+    });
+    closeButton.addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      setExpanded(false);
+    });
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) setExpanded(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && screenBox.classList.contains('expanded')) setExpanded(false);
+    });
   </script>
 </body>
 </html>
