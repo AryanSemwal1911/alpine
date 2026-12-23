@@ -3,74 +3,122 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f8f7f3" />
+  <meta name="theme-color" content="#fdfdfb" />
   <meta name="description" content="Explore Alpine, a clay charm shopping experience designed by Aryan Semval." />
   <title>Alpine — Clay Charm Studio | Aryan Semval</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    :root{color-scheme:light;--paper:#f8f7f3;--ink:#20211f;--muted:#777872;--line:#e6e4dd;--metal:#c9cbd0}
+    :root{color-scheme:light;--paper:#fdfdfb;--surface:#fff;--ink:#20211f;--muted:#777872;--line:#e8e8e2;--soft:#f5f5f1;--accent:#a1aa8d;--shadow:0 24px 70px rgba(31,32,28,.10)}
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    .page{width:min(1500px,100%);margin:auto;padding:34px clamp(18px,4vw,64px) 26px}
-    header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:22px}
-    .brand{font-size:13px;font-weight:750;letter-spacing:.18em;text-transform:uppercase}
-    .credit{font-size:12px;color:var(--muted);text-decoration:none}
-    .intro{display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px;padding:clamp(42px,7vw,76px) 0 30px}
-    .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#788267;font-weight:700;margin:0 0 18px}
-    h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(48px,7vw,96px);letter-spacing:-.065em;line-height:.92;margin:0}
-    .summary{max-width:330px;color:var(--muted);font-size:14px;line-height:1.75;margin:0 0 5px}
-    .prototype-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:12px 0 18px}
-    .prototype-head h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0;font-weight:700}
-    .actions{display:flex;align-items:center;gap:18px}
-    .open-link{font-size:12px;color:var(--ink);text-decoration:none;border-bottom:1px solid #aeb39f;padding-bottom:3px}
-    .fullscreen{font:inherit;font-size:12px;color:var(--ink);background:transparent;border:1px solid #d8d6ce;border-radius:999px;padding:9px 14px;cursor:pointer}
-    .laptop{width:min(1120px,100%);margin:0 auto;padding:0 0 30px}
-    .screen-shell{position:relative;background:#171819;border:2px solid #343638;border-radius:18px 18px 9px 9px;padding:13px 13px 12px;box-shadow:0 22px 55px rgba(30,31,28,.16)}
-    .camera{position:absolute;top:5px;left:50%;width:4px;height:4px;border-radius:50%;background:#606266;z-index:2}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .page{width:min(1440px,100%);margin:auto;padding:24px clamp(18px,5vw,76px) 28px}
+    .topbar{position:sticky;top:16px;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:18px;width:min(100%,1120px);margin:0 auto;padding:10px 12px 10px 20px;border:1px solid rgba(226,226,219,.9);border-radius:999px;background:rgba(253,253,251,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 28px rgba(28,29,25,.045)}
+    .brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+    .brand-mark{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#252622;color:#fff;font-family:"Playfair Display",Georgia,serif;font-size:17px;font-weight:400;letter-spacing:0}
+    .nav-actions{display:flex;align-items:center;gap:7px}
+    .nav-link,.nav-cta{font-size:11px;font-weight:600;text-decoration:none;padding:10px 14px;border-radius:999px;transition:background .2s ease,color .2s ease}
+    .nav-link{color:#65665f}.nav-link:hover{background:var(--soft);color:var(--ink)}
+    .nav-cta{background:#242520;color:#fff;padding-inline:17px}.nav-cta:hover{background:#41433b}
+    .intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,.55fr);align-items:end;gap:50px;padding:clamp(76px,10vw,132px) 0 54px}
+    .eyebrow{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:#777d68;font-weight:700;margin:0 0 23px}
+    .eyebrow:before{content:"";width:23px;height:1px;background:var(--accent)}
+    h1{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(58px,8.2vw,112px);letter-spacing:-.065em;line-height:.91;margin:0;max-width:850px}
+    h1 em{font-weight:400;color:#8b9478}
+    .intro-copy{padding:0 0 7px;max-width:340px}
+    .intro-copy p{color:var(--muted);font-size:13px;line-height:1.9;margin:0 0 20px}
+    .project-meta{display:flex;flex-wrap:wrap;gap:8px}
+    .meta-pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:#66675f;font-size:10px;letter-spacing:.02em;background:rgba(255,255,255,.65)}
+    .section-top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 17px}
+    .section-title{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;margin:0}
+    .section-title:before{content:"";width:7px;height:7px;border-radius:50%;background:#a5ae91}
+    .section-note{font-size:11px;color:#92938c}
+    .stage{position:relative;padding:clamp(12px,2.2vw,25px);border:1px solid #e9e9e3;border-radius:22px;background:linear-gradient(145deg,#f7f7f3,#f0f0eb);overflow:hidden}
+    .stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#d9d9d1 .7px,transparent .7px);background-size:16px 16px;opacity:.34;pointer-events:none}
+    .laptop{position:relative;width:min(1080px,100%);margin:0 auto;padding:0 0 27px;filter:drop-shadow(0 22px 28px rgba(30,31,28,.10))}
+    .screen-shell{position:relative;background:#191a1b;border:1px solid #393a3b;border-radius:16px 16px 8px 8px;padding:12px 12px 11px}
+    .camera{position:absolute;top:4px;left:50%;width:4px;height:4px;border-radius:50%;background:#686a6c;z-index:2}
     .screen{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#fff;border-radius:3px}
     iframe{display:block;width:100%;height:100%;border:0;background:#fff}
-    .hinge{height:7px;width:34%;margin:0 auto;background:linear-gradient(#8d9095,#c7c9cd 45%,#aeb1b6);border-radius:0 0 5px 5px}
-    .base{position:relative;height:17px;margin:0 -3.2%;background:linear-gradient(180deg,#dfe0e2 0%,#bfc2c7 48%,#8f9298 100%);clip-path:polygon(3.2% 0,96.8% 0,100% 75%,98% 100%,2% 100%,0 75%);border-radius:0 0 13px 13px;box-shadow:0 12px 22px rgba(30,31,28,.13)}
-    .base:after{content:"";position:absolute;left:40%;top:0;width:20%;height:4px;background:#a6a9ae;border-radius:0 0 5px 5px}
-    footer{display:flex;justify-content:space-between;gap:16px;padding-top:22px;margin-top:24px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
-    @media(max-width:700px){.page{padding:22px 14px}.intro{grid-template-columns:1fr;gap:18px;padding:48px 0 25px}.summary{max-width:520px}.prototype-head{align-items:flex-start;flex-wrap:wrap}.actions{gap:12px}.laptop{padding-bottom:18px}.screen-shell{padding:7px 7px 7px;border-radius:10px 10px 5px 5px}.screen{aspect-ratio:4/3}.hinge{height:4px}.base{height:9px}footer{flex-direction:column}}
+    .hinge{height:7px;width:34%;margin:0 auto;background:linear-gradient(#92959a,#d0d2d5 48%,#aeb1b6);border-radius:0 0 5px 5px}
+    .base{position:relative;height:17px;margin:0 -3.2%;background:linear-gradient(180deg,#e2e3e5 0%,#c4c6ca 48%,#999ca2 100%);clip-path:polygon(3.2% 0,96.8% 0,100% 75%,98% 100%,2% 100%,0 75%);border-radius:0 0 13px 13px}
+    .base:after{content:"";position:absolute;left:40%;top:0;width:20%;height:4px;background:#aeb1b6;border-radius:0 0 5px 5px}
+    .below-stage{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:19px 2px 0}
+    .below-stage p{margin:0;color:#85867f;font-size:11px;line-height:1.7}
+    .actions{display:flex;align-items:center;gap:9px;flex-shrink:0}
+    .open-link,.fullscreen{font:inherit;font-size:11px;font-weight:600;text-decoration:none;cursor:pointer;border-radius:999px;padding:10px 15px;transition:all .2s ease}
+    .open-link{color:#fff;background:#252621;border:1px solid #252621}.open-link:hover{background:#41433b;border-color:#41433b}
+    .fullscreen{color:#44453f;background:transparent;border:1px solid #dcdcd5}.fullscreen:hover{background:#fff;border-color:#c9c9c1}
+    .details{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin-top:46px}
+    .detail-card{min-height:122px;padding:20px 21px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.62)}
+    .detail-card span{display:block;color:#8b8c84;font-size:9px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:13px}
+    .detail-card p{font-family:"Playfair Display",Georgia,serif;font-size:19px;line-height:1.3;margin:0;letter-spacing:-.02em}
+    footer{display:flex;justify-content:space-between;gap:16px;padding-top:23px;margin-top:50px;border-top:1px solid var(--line);font-size:10px;color:#92938c;letter-spacing:.04em}
+    footer a{text-decoration:none;color:#5f6059}
+    #laptop:fullscreen{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#f4f4ef;padding:4vw;width:100%;height:100%}
+    #laptop:fullscreen .screen-shell{width:min(92vw,1500px)}
+    #laptop:fullscreen .screen{aspect-ratio:16/10}
+    #laptop:fullscreen .base{height:22px}
+    @media(max-width:760px){.page{padding:15px 14px 22px}.topbar{top:9px;padding:8px 9px 8px 13px}.brand{font-size:10px;letter-spacing:.1em}.brand-mark{width:24px;height:24px}.nav-link{display:none}.nav-cta{font-size:10px;padding:9px 13px}.intro{grid-template-columns:1fr;gap:23px;padding:76px 3px 36px}.intro-copy{max-width:520px}.intro-copy p{font-size:12px;margin-bottom:14px}h1{font-size:clamp(56px,14vw,88px)}.stage{padding:10px;border-radius:15px}.screen-shell{padding:7px 7px 6px;border-radius:9px 9px 4px 4px}.screen{aspect-ratio:4/3}.hinge{height:4px}.base{height:9px}.laptop{padding-bottom:16px}.section-note{display:none}.below-stage{align-items:flex-start;flex-direction:column}.actions{width:100%}.open-link,.fullscreen{flex:1;text-align:center}.details{grid-template-columns:1fr;margin-top:28px;gap:9px}.detail-card{min-height:0;padding:17px}.detail-card p{font-size:18px}footer{flex-direction:column;margin-top:35px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
 <body>
   <main class="page">
-    <header>
-      <div class="brand">Alpine / Studio</div>
-      <a class="credit" href="https://aryan-uiux-portfolio.vercel.app/" target="_blank" rel="noreferrer">A project by Aryan Semval ↗</a>
+    <header class="topbar">
+      <a class="brand" href="https://aryan-uiux-portfolio.vercel.app/" aria-label="Aryan Semval portfolio"><span class="brand-mark">A</span><span>Alpine / Studio</span></a>
+      <nav class="nav-actions" aria-label="Project navigation">
+        <a class="nav-link" href="#prototype">Prototype</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-cta" href="https://aryan-uiux-portfolio.vercel.app/" target="_blank" rel="noreferrer">Portfolio ↗</a>
+      </nav>
     </header>
     <section class="intro">
       <div>
-        <p class="eyebrow">E-commerce experience · UI/UX concept</p>
-        <h1>Clay, made<br>personal.</h1>
+        <p class="eyebrow">Selected work · E-commerce experience</p>
+        <h1>Clay, made<br><em>personal.</em></h1>
       </div>
-      <p class="summary">A playful e-commerce experience for discovering and shopping handcrafted clay charms. Explore the interactive prototype below.</p>
+      <div class="intro-copy">
+        <p>A playful e-commerce experience for discovering and shopping handcrafted clay charms. Explore the interactive concept and move through the experience below.</p>
+        <div class="project-meta"><span class="meta-pill">UI / UX Design</span><span class="meta-pill">E-commerce</span><span class="meta-pill">Figma Prototype</span></div>
+      </div>
     </section>
-    <section aria-label="Interactive Figma prototype">
-      <div class="prototype-head">
-        <h2>Explore the prototype</h2>
+    <section id="prototype" aria-label="Interactive Figma prototype">
+      <div class="section-top">
+        <h2 class="section-title">Explore the prototype</h2>
+        <span class="section-note">An interactive look at Alpine</span>
+      </div>
+      <div class="stage">
+        <div class="laptop" id="laptop">
+          <div class="screen-shell">
+            <span class="camera" aria-hidden="true"></span>
+            <div class="screen">
+              <iframe id="figmaPrototype" title="Alpine interactive Figma prototype" src="https://www.figma.com/embed?embed_host=share&amp;hide-ui=1&amp;scaling=scale-down-width&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FmNQzHJDImi9YEKN412ODrl%2FAryan-Semwal%3Fnode-id%3D3419-15244%26t%3Dx78UUPTCSDtdY6os-1" allowfullscreen loading="eager"></iframe>
+            </div>
+          </div>
+          <div class="hinge" aria-hidden="true"></div>
+          <div class="base" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="below-stage">
+        <p>Interact with the prototype directly, or open it in Figma for a focused view.</p>
         <div class="actions">
           <button class="fullscreen" id="fullscreenBtn" type="button">View fullscreen ↗</button>
           <a class="open-link" href="https://www.figma.com/proto/mNQzHJDImi9YEKN412ODrl/Aryan-Semwal?node-id=3419-15244&amp;t=x78UUPTCSDtdY6os-1" target="_blank" rel="noreferrer">Open in Figma ↗</a>
         </div>
       </div>
-      <div class="laptop" id="laptop">
-        <div class="screen-shell">
-          <span class="camera" aria-hidden="true"></span>
-          <div class="screen">
-            <iframe id="figmaPrototype" title="Alpine interactive Figma prototype" src="https://www.figma.com/embed?embed_host=share&amp;hide-ui=1&amp;scaling=scale-down-width&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FmNQzHJDImi9YEKN412ODrl%2FAryan-Semwal%3Fnode-id%3D3419-15244%26t%3Dx78UUPTCSDtdY6os-1" allowfullscreen loading="eager"></iframe>
-          </div>
-        </div>
-        <div class="hinge" aria-hidden="true"></div>
-        <div class="base" aria-hidden="true"></div>
-      </div>
+    </section>
+    <section class="details" id="about" aria-label="Project details">
+      <article class="detail-card"><span>The idea</span><p>A more personal way to discover handcrafted clay charms.</p></article>
+      <article class="detail-card"><span>Focus</span><p>Simple browsing, clear product discovery, and a playful feel.</p></article>
+      <article class="detail-card"><span>Designed by</span><p>Aryan Semval · 2026</p></article>
     </section>
     <footer>
       <span>ALPINE — CLAY CHARM SHOPPING EXPERIENCE</span>
-      <span>Designed by Aryan Semval · 2026</span>
+      <a href="https://aryan-uiux-portfolio.vercel.app/" target="_blank" rel="noreferrer">More selected work · Aryan Semval ↗</a>
     </footer>
   </main>
   <script>
