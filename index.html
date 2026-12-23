@@ -26,8 +26,8 @@
     :focus-visible{outline:2px solid var(--sage-text);outline-offset:3px}
     .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
     h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0}
-    h1{font-size:clamp(52px,9vw,96px);line-height:.95;letter-spacing:-.045em}
-    h1 em{color:var(--sage-text)}
+    h1{font-size:clamp(58px,11.4vw,124px);line-height:.98;letter-spacing:-.04em}
+    h1 em{color:var(--sage-text);padding-right:.04em}
     h2{font-size:28px;line-height:1.2;letter-spacing:-.02em}
     h3{font-size:16px;font-weight:600;line-height:1.5;margin:0 0 2px}
     p{margin:0;text-wrap:pretty}
@@ -44,9 +44,10 @@
     .brand{border-radius:4px}
     section[id],#case-study{scroll-margin-top:24px}
 
-    .intro{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:end;padding-block:96px 56px}
-    .meta{margin-top:16px;font-size:13px;color:var(--muted)}
-
+    .intro{text-align:center;padding-block:clamp(56px,8vw,96px) clamp(48px,6vw,72px)}
+    .lede{max-width:34em;margin:28px auto 0;font-size:clamp(17px,1.8vw,20px);line-height:1.65;color:var(--muted);text-wrap:balance}
+    .credit{margin-top:28px;font-size:11px;font-weight:500;letter-spacing:.16em;line-height:2;text-transform:uppercase;color:var(--muted);text-wrap:balance}
+    .credit span{white-space:nowrap}
     .laptop{max-width:1032px;margin-inline:auto}
     .lid{position:relative;width:87%;margin-inline:auto;padding:1.6% 1.2% 1.8%;background:#151614;border:1px solid #55574f;border-radius:18px 18px 4px 4px;box-shadow:0 24px 48px -28px rgba(32,33,31,.35)}
     .lid::before{content:"";position:absolute;top:.6%;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#454842}
@@ -92,8 +93,10 @@
     footer{border-top:1px solid var(--line);color:var(--muted)}
 
     @media(max-width:720px){
-      .intro,.row{grid-template-columns:minmax(0,1fr);gap:20px}
-      .intro{padding-block:56px 32px}
+      .row{grid-template-columns:minmax(0,1fr);gap:20px}
+      h1 em{display:block}
+      .lede{margin-top:22px}
+      .credit{margin-top:22px;letter-spacing:.12em}
       #case-study{margin-top:56px}
       .row{padding-block:36px}
       .lid{width:92%;border-radius:10px 10px 2px 2px}
@@ -120,10 +123,8 @@
   <main class="wrap" id="top">
     <div class="intro">
       <h1>Modern <em>essentials.</em></h1>
-      <div>
-        <p class="muted">A fashion e-commerce concept focused on clear product discovery, effortless browsing and a refined shopping journey.</p>
-        <p class="meta">UI/UX design by Aryan Semval · Figma · 2026</p>
-      </div>
+      <p class="lede">A fashion e-commerce concept focused on clear product discovery, effortless browsing and a refined shopping journey.</p>
+      <p class="credit"><span>UI/UX design by Aryan Semval</span> · <span>Figma · 2026</span></p>
     </div>
 
     <section id="prototype" aria-label="Interactive Figma prototype">
