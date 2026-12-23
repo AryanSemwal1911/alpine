@@ -17,8 +17,9 @@
     a{color:inherit}
     .page{width:min(1440px,100%);margin:auto;padding:24px clamp(18px,5vw,76px) 28px}
     .topbar{position:sticky;top:16px;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:18px;width:min(100%,1120px);margin:0 auto;padding:10px 12px 10px 20px;border:1px solid rgba(226,226,219,.9);border-radius:999px;background:rgba(253,253,251,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 28px rgba(28,29,25,.045)}
-    .brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
-    .brand-mark{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#252622;color:#fff;font-family:"Playfair Display",Georgia,serif;font-size:17px;font-weight:400;letter-spacing:0}
+    .brand{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-decoration:none;white-space:nowrap}
+    .brand-name{font-size:13px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+    .brand-description{font-size:10px;font-weight:400;letter-spacing:.01em;text-transform:none;color:var(--muted)}
     .nav-actions{display:flex;align-items:center;gap:7px}
     .nav-link,.nav-cta{font-size:11px;font-weight:600;text-decoration:none;padding:10px 14px;border-radius:999px;transition:background .2s ease,color .2s ease}
     .nav-link{color:#65665f}.nav-link:hover{background:var(--soft);color:var(--ink)}
@@ -52,24 +53,28 @@
     .open-link,.fullscreen{font:inherit;font-size:11px;font-weight:600;text-decoration:none;cursor:pointer;border-radius:999px;padding:10px 15px;transition:all .2s ease}
     .open-link{color:#fff;background:#252621;border:1px solid #252621}.open-link:hover{background:#41433b;border-color:#41433b}
     .fullscreen{color:#44453f;background:transparent;border:1px solid #dcdcd5}.fullscreen:hover{background:#fff;border-color:#c9c9c1}
-    .details{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin-top:46px}
-    .detail-card{min-height:122px;padding:20px 21px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.62)}
-    .detail-card span{display:block;color:#8b8c84;font-size:9px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:13px}
-    .detail-card p{font-family:"Playfair Display",Georgia,serif;font-size:19px;line-height:1.3;margin:0;letter-spacing:-.02em}
+    .details{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:clamp(28px,6vw,80px);margin-top:64px;padding:clamp(25px,4vw,44px);border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.58)}
+    .about-copy .about-kicker{display:block;color:#85877b;font-size:10px;letter-spacing:.17em;text-transform:uppercase;font-weight:700;margin-bottom:15px}
+    .about-copy h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,46px);letter-spacing:-.045em;line-height:1.05;margin:0 0 16px}
+    .about-copy p{max-width:510px;color:var(--muted);font-size:13px;line-height:1.9;margin:0}
+    .about-meta{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:0 22px}
+    .about-meta-item{padding:17px 0;border-bottom:1px solid var(--line)}
+    .about-meta-item span{display:block;color:#8b8c84;font-size:9px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+    .about-meta-item strong{font-size:13px;font-weight:600;color:var(--ink)}
     footer{display:flex;justify-content:space-between;gap:16px;padding-top:23px;margin-top:50px;border-top:1px solid var(--line);font-size:10px;color:#92938c;letter-spacing:.04em}
     footer a{text-decoration:none;color:#5f6059}
     #laptop:fullscreen{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#f4f4ef;padding:4vw;width:100%;height:100%}
     #laptop:fullscreen .screen-shell{width:min(92vw,1500px)}
     #laptop:fullscreen .screen{aspect-ratio:16/9}
     #laptop:fullscreen .base{height:22px}
-    @media(max-width:760px){.page{padding:15px 14px 22px}.topbar{top:9px;padding:8px 9px 8px 13px}.brand{font-size:10px;letter-spacing:.1em}.brand-mark{width:24px;height:24px}.nav-link{display:none}.nav-cta{font-size:10px;padding:9px 13px}.intro{grid-template-columns:1fr;gap:23px;padding:76px 3px 36px}.intro-copy{max-width:520px}.intro-copy p{font-size:12px;margin-bottom:14px}h1{font-size:clamp(56px,14vw,88px)}.stage{padding:10px;border-radius:15px}.screen-shell{padding:7px 7px 6px;border-radius:9px 9px 4px 4px}.screen{aspect-ratio:16/9}.hinge{height:4px}.base{height:9px}.laptop{padding-bottom:16px}.section-note{display:none}.below-stage{align-items:flex-start;flex-direction:column}.actions{width:100%}.open-link,.fullscreen{flex:1;text-align:center}.details{grid-template-columns:1fr;margin-top:28px;gap:9px}.detail-card{min-height:0;padding:17px}.detail-card p{font-size:18px}footer{flex-direction:column;margin-top:35px}}
+    @media(max-width:760px){.page{padding:15px 14px 22px}.topbar{top:9px;padding:8px 9px 8px 13px}.brand-name{font-size:11px;letter-spacing:.1em}.brand-description{font-size:9px;max-width:190px;white-space:normal}.nav-link{display:none}.nav-cta{font-size:10px;padding:9px 13px}.intro{grid-template-columns:1fr;gap:23px;padding:76px 3px 36px}.intro-copy{max-width:520px}.intro-copy p{font-size:12px;margin-bottom:14px}h1{font-size:clamp(56px,14vw,88px)}.stage{padding:10px;border-radius:15px}.screen-shell{padding:7px 7px 6px;border-radius:9px 9px 4px 4px}.screen{aspect-ratio:16/9}.hinge{height:4px}.base{height:9px}.laptop{padding-bottom:16px}.section-note{display:none}.below-stage{align-items:flex-start;flex-direction:column}.actions{width:100%}.open-link,.fullscreen{flex:1;text-align:center}.details{grid-template-columns:1fr;margin-top:34px;padding:22px;gap:22px}.about-meta{grid-template-columns:1fr 1fr;gap:0 14px}.about-meta-item{padding:13px 0}.about-meta-item strong{font-size:12px}footer{flex-direction:column;margin-top:35px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
 <body>
   <main class="page">
     <header class="topbar">
-      <div class="brand" aria-label="Alpine"><span>Alpine</span></div>
+      <div class="brand" aria-label="Alpine"><span class="brand-name">Alpine</span><span class="brand-description">A modern fashion e-commerce experience</span></div>
       <nav class="nav-actions" aria-label="Project navigation">
         <a class="nav-link" href="#prototype">Prototype</a>
         <a class="nav-link" href="#about">About</a>
@@ -111,10 +116,20 @@
         </div>
       </div>
     </section>
-    <section class="details" id="about" aria-label="Project details">
-      <article class="detail-card"><span>The idea</span><p>A refined online destination for discovering everyday fashion essentials.</p></article>
-      <article class="detail-card"><span>Focus</span><p>Simple browsing, clear product discovery, and a playful feel.</p></article>
-      <article class="detail-card"><span>Designed by</span><p>Aryan Semval · 2026</p></article>
+    <section class="details" id="about" aria-label="About the project">
+      <div class="about-copy">
+        <span class="about-kicker">A little about Alpine</span>
+        <h2>Designed with clarity<br>and intention.</h2>
+        <p>Alpine is a modern fashion e-commerce concept focused on making product discovery feel simple, intuitive, and enjoyable. The experience brings together thoughtful interface design and a clear shopping journey.</p>
+      </div>
+      <div class="about-meta" aria-label="Project information">
+        <div class="about-meta-item"><span>Created by</span><strong>Aryan Semval</strong></div>
+        <div class="about-meta-item"><span>Year</span><strong>2026</strong></div>
+        <div class="about-meta-item"><span>My role</span><strong>UI/UX Designer</strong></div>
+        <div class="about-meta-item"><span>Project type</span><strong>E-commerce</strong></div>
+        <div class="about-meta-item"><span>Designed with</span><strong>Figma</strong></div>
+        <div class="about-meta-item"><span>Focus</span><strong>UI · UX · Prototyping</strong></div>
+      </div>
     </section>
     <footer>
       <span>ALPINE — FASHION E-COMMERCE EXPERIENCE</span>
